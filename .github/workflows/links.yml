@@ -1,0 +1,27 @@
+name: Links
+
+# Opens every link and image on the profile as GitHub renders it. See scripts/check_links.py.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check the checker
+        run: python3 scripts/check_links.py --self-test
+      - name: Render the profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/readme?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.html" > "$RUNNER_TEMP/profile.html"
+      - name: Check links, images and alt text
+        run: python3 scripts/check_links.py "$RUNNER_TEMP/profile.html"
