@@ -4,7 +4,7 @@ I’m a software engineer who enjoys building interactive, browser-based apps an
 
 ### 🛠️ Tools I use often
 <p>
-  <img src="https://skillicons.dev/icons?i=js,ts,angular,react,cs,dotnet,postgres,mongodb,docker,postman,aws,azure,gcp,githubactions" />
+  <img src="https://skillicons.dev/icons?i=js,ts,angular,react,cs,dotnet,postgres,mongodb,docker,postman,aws,azure,gcp,githubactions" alt="JavaScript, TypeScript, Angular, React, C#, .NET, PostgreSQL, MongoDB, Docker, Postman, AWS, Azure, Google Cloud and GitHub Actions" />
 </p>
 
 ---
